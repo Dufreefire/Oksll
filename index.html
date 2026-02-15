@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BCR GOD MODE 2026 - FINAL BOSS</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --gold: #FFD700;
+    --neon-blue: #00F3FF;
+    --neon-red: #FF003C;
+    --neon-green: #00FF41;
+    --void-bg: #080808;
+    --glass: rgba(20, 20, 20, 0.95);
+}
+* { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+body {
+    margin: 0; padding: 0;
+    background: var(--void-bg);
+    color: #fff;
+    font-family: 'Chakra Petch', sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh; overflow-x: hidden;
+}
+/* BACKGROUND EFFECTS */
+.cyber-grid {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 60, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -2;
+}
+.god-rays {
+    position: fixed; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite; z-index: -1;
+}
+@keyframes rotate { from {transform: rotate(0deg);} to {transform: rotate(360deg);} }
+
+/* UI COMPONENTS */
+.container { width: 100%; max-width: 500px; padding: 10px; z-index: 10; }
+
+.header {
+    text-align: center; margin-bottom: 20px;
+    border-bottom: 2px solid var(--gold); padding-bottom: 10px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.8), transparent);
+}
+.title {
+    font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900;
+    color: var(--gold); text-shadow: 0 0 20px var(--gold); letter-spacing: 2px;
+}
+.subtitle { color: var(--neon-blue); font-size: 0.8rem; letter-spacing: 4px; margin-top: 5px; }
+
+/* STATS BAR */
+.stats-panel {
+    display: flex; justify-content: space-between; gap: 5px; margin-bottom: 10px;
+    background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; border: 1px solid #333;
+}
+.stat-box { text-align: center; flex: 1; }
+.stat-lbl { font-size: 0.7rem; color: #888; }
+.stat-val { font-family: 'Orbitron'; font-size: 1.4rem; font-weight: bold; }
+.c-p { color: #3b82f6; text-shadow: 0 0 10px #3b82f6; }
+.c-b { color: #ef4444; text-shadow: 0 0 10px #ef4444; }
+.c-t { color: #22c55e; }
+
+/* ROADMAP */
+.roadmap-wrap {
+    overflow-x: auto; background: #111; border: 1px solid var(--gold);
+    border-radius: 8px; height: 160px; padding: 5px; margin-bottom: 15px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+}
+.grid {
+    display: grid; grid-template-rows: repeat(6, 25px);
+    grid-auto-flow: column; gap: 2px; width: max-content;
+}
+.cell { width: 25px; height: 25px; background: #1a1a1a; display: flex; justify-content: center; align-items: center; border-radius: 4px; }
+.bead { width: 20px; height: 20px; border-radius: 50%; font-size: 10px; font-weight: bold; display: flex; justify-content: center; align-items: center; color: #fff; position: relative; }
+.bead.P { background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 0 5px #2563eb; }
+.bead.B { background: linear-gradient(135deg, #dc2626, #b91c1c); box-shadow: 0 0 5px #dc2626; }
+.bead.T { background: linear-gradient(135deg, #16a34a, #15803d); }
+
+/* GOD MODE AI PANEL */
+.god-panel {
+    background: rgba(0,0,0,0.9); border: 2px solid var(--neon-red);
+    border-radius: 12px; padding: 20px; text-align: center;
+    position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(255, 0, 60, 0.2);
+}
+.god-panel::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,0,60,0.1) 4px);
+    pointer-events: none;
+}
+.mode-badge {
+    position: absolute; top: 10px; left: 10px; padding: 4px 8px;
+    font-size: 0.6rem; background: #333; color: #fff; border-radius: 4px; border: 1px solid #555;
+}
+.res-badge {
+    position: absolute; top: 10px; right: 10px; padding: 4px 12px;
+    font-size: 0.8rem; font-weight: bold; border-radius: 4px; display: none;
+}
+.win { background: var(--neon-green); color: #000; box-shadow: 0 0 10px var(--neon-green); }
+.lose { background: var(--neon-red); color: #fff; box-shadow: 0 0 10px var(--neon-red); }
+
+.ai-main-text {
+    font-family: 'Orbitron'; font-size: 2.5rem; font-weight: 900;
+    margin: 15px 0; text-transform: uppercase;
+    background: -webkit-linear-gradient(#fff, #999); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.ai-sub-text {
+    font-size: 1rem; color: var(--gold); font-style: italic;
+    border-top: 1px solid #333; padding-top: 10px;
+}
+.confidence-bar {
+    width: 100%; height: 4px; background: #333; margin-top: 10px; border-radius: 2px;
+}
+.fill-bar { height: 100%; background: var(--gold); width: 0%; transition: width 0.5s; box-shadow: 0 0 10px var(--gold); }
+
+/* CONTROLS */
+.controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 15px; }
+.btn {
+    border: none; padding: 18px; border-radius: 8px; font-weight: 900; font-size: 1.1rem;
+    color: white; cursor: pointer; position: relative; overflow: hidden; transition: 0.2s;
+    text-shadow: 0 2px 2px rgba(0,0,0,0.8);
+}
+.btn:active { transform: scale(0.95); }
+.btn-p { background: linear-gradient(to bottom, #3b82f6, #1d4ed8); border-bottom: 4px solid #1e3a8a; }
+.btn-t { background: linear-gradient(to bottom, #22c55e, #15803d); border-bottom: 4px solid #14532d; }
+.btn-b { background: linear-gradient(to bottom, #ef4444, #b91c1c); border-bottom: 4px solid #7f1d1d; }
+
+/* HISTORY LOG */
+.log-box {
+    margin-top: 15px; background: #000; border: 1px solid #333;
+    height: 120px; overflow-y: auto; padding: 10px;
+    font-family: monospace; font-size: 0.8rem; border-radius: 8px;
+}
+.log-row { display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding: 4px 0; }
+.l-win { color: var(--neon-green); } .l-lose { color: var(--neon-red); }
+
+/* FOOTER ACTIONS */
+.actions { margin-top: 10px; display: flex; justify-content: center; gap: 20px; }
+.act-btn { background: none; border: 1px solid #444; color: #777; padding: 8px 20px; cursor: pointer; border-radius: 20px; font-size: 0.8rem; }
+.act-btn:hover { border-color: var(--gold); color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="cyber-grid"></div>
+<div class="god-rays"></div>
+
+<div class="container">
+    <div class="header">
+        <div class="title">GOD MODE 2026</div>
+        <div class="subtitle">FULL BỆT - FULL BẺ - FULL ALL</div>
+    </div>
+
+    <div class="stats-panel">
+        <div class="stat-box"><span class="stat-lbl">PLAYER</span><div class="stat-val c-p" id="sp">0</div></div>
+        <div class="stat-box"><span class="stat-lbl">TIE</span><div class="stat-val c-t" id="st">0</div></div>
+        <div class="stat-box"><span class="stat-lbl">BANKER</span><div class="stat-val c-b" id="sb">0</div></div>
+        <div class="stat-box" style="border-left:1px solid #333">
+            <span class="stat-lbl">WIN RATE</span>
+            <div class="stat-val" style="color:var(--gold)" id="wr">0%</div>
+        </div>
+    </div>
+
+    <div class="roadmap-wrap">
+        <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="god-panel" id="aiPanel">
+        <div class="mode-badge" id="aiMode">SYSTEM READY</div>
+        <div class="res-badge" id="lastRes">WIN</div>
+        
+        <div class="ai-main-text" id="aiPred">WAITING...</div>
+        <div class="ai-sub-text" id="aiReason">Vui lòng nhập dữ liệu để kích hoạt GOD MODE</div>
+        
+        <div class="confidence-bar"><div class="fill-bar" id="confBar"></div></div>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-p" onclick="inputResult('P')">PLAYER</button>
+        <button class="btn btn-t" onclick="inputResult('T')">TIE</button>
+        <button class="btn btn-b" onclick="inputResult('B')">BANKER</button>
+    </div>
+
+    <div class="log-box" id="logList">
+        <div style="color:#555; text-align:center; padding-top:40px;">-- Lịch sử hoạt động trống --</div>
+    </div>
+
+    <div class="actions">
+        <button class="act-btn" onclick="undo()">QUAY LẠI</button>
+        <button class="act-btn" style="color:#ff4444" onclick="reset()">RESET ALL</button>
+    </div>
+</div>
+
+<script>
+// --- CORE DATA ---
+let history = []; 
+let lastPrediction = null; // { pick: 'P'/'B', reason: '...' }
+let wins = 0;
+let losses = 0;
+
+// --- UI REFS ---
+const elGrid = document.getElementById('grid');
+const elPred = document.getElementById('aiPred');
+const elReason = document.getElementById('aiReason');
+const elMode = document.getElementById('aiMode');
+const elBar = document.getElementById('confBar');
+const elLog = document.getElementById('logList');
+const elResBadge = document.getElementById('lastRes');
+
+// --- INITIALIZE ---
+function init() {
+    elGrid.innerHTML = '';
+    for(let i=0; i<6*40; i++) {
+        let d = document.createElement('div');
+        d.className = 'cell'; d.id = 'c'+i;
+        elGrid.appendChild(d);
+    }
+}
+init();
+
+// --- MAIN INPUT HANDLER ---
+function inputResult(winner) {
+    // 1. Check Win/Loss for previous turn
+    if(lastPrediction && lastPrediction.pick !== '---') {
+        checkWin(lastPrediction.pick, winner);
+    }
+
+    // 2. Add to history
+    history.push(winner);
+    
+    // 3. Render
+    renderBoard();
+    
+    // 4. Calculate NEXT prediction
+    godModeAnalyze();
+}
+
+function checkWin(aiPick, actual) {
+    if(actual === 'T') return; // Ignore Tie for Win/Loss stats
+
+    // Convert pick names to code
+    let pickCode = (aiPick === 'PLAYER') ? 'P' : 'B';
+    let isWin = (pickCode === actual);
+
+    if(isWin) {
+        wins++;
+        showBadge('WIN', 'win');
+        logResult(history.length + 1, aiPick, actual, true);
+    } else {
+        losses++;
+        showBadge('LOSS', 'lose');
+        logResult(history.length + 1, aiPick, actual, false);
+    }
+    updateStats();
+}
+
+function updateStats() {
+    let total = wins + losses;
+    let rate = total === 0 ? 0 : Math.round((wins/total)*100);
+    document.getElementById('wr').innerText = rate + "%";
+}
+
+// --- GOD MODE LOGIC (ALL IN ONE) ---
+function godModeAnalyze() {
+    const clean = history.filter(x => x !== 'T');
+    const len = clean.length;
+
+    // Reset UI if not enough data
+    if(len < 3) {
+        elPred.innerText = "WAITING...";
+        elReason.innerText = "Đang thu thập dữ liệu cầu...";
+        elMode.innerText = "SCANNING";
+        lastPrediction = { pick: '---' };
+        return;
+    }
+
+    const l1 = clean[len-1]; // Newest
+    const l2 = clean[len-2];
+    const l3 = clean[len-3];
+    const l4 = len > 3 ? clean[len-4] : null;
+
+    let prediction = "";
+    let reason = "";
+    let mode = "";
+    let color = "";
+    let confidence = 50;
+
+    // --- LOGIC 1: DETECT STREAK (BỆT) ---
+    let streak = 1;
+    for(let i=len-2; i>=0; i--) { if(clean[i] === l1) streak++; else break; }
+
+    // CASE A: BỆT DÀI (BREAKING MODE - BẺ)
+    // Nếu bệt >= 6, AI chuyển sang chế độ Săn Bẻ (Rủi ro cao nhưng All-in)
+    if (streak >= 7) {
+        mode = "GOD MODE: KILLER (BẺ)";
+        prediction = (l1 === 'P') ? "BANKER" : "PLAYER";
+        color = (l1 === 'P') ? "var(--neon-red)" : "var(--neon-blue)";
+        reason = `⚔️ BẺ RỒNG ${l1} (Dây ${streak}) - CẦU ĐÃ GIÀ`;
+        confidence = 90;
+    }
+    // CASE B: BỆT VỪA (FOLLOW MODE - BÁM)
+    // Nếu bệt từ 3 đến 6, AI chuyển sang chế độ Bám Dây
+    else if (streak >= 3) {
+        mode = "GOD MODE: SURFING (BÁM)";
+        prediction = (l1 === 'P') ? "PLAYER" : "BANKER";
+        color = (l1 === 'P') ? "var(--neon-blue)" : "var(--neon-red)";
+        reason = `🌊 BÁM CẦU BỆT ${l1} (Dây ${streak})`;
+        confidence = 80 + (streak * 2);
+    }
+    // CASE C: PING PONG (1-1)
+    else if (l1 !== l2 && l2 !== l3) {
+        mode = "GOD MODE: PINGPONG";
+        prediction = (l1 === 'P') ? "BANKER" : "PLAYER";
+        color = (l1 === 'P') ? "var(--neon-red)" : "var(--neon-blue)";
+        reason = "⚡ BẮT CẦU CHUYỀN 1-1";
+        confidence = 85;
+    }
+    // CASE D: CẦU DÍNH/CẶP (2-2)
+    // P-P-B -> B (Bắt cặp 2-2)
+    else if (l2 === l3 && l1 !== l2) {
+        mode = "GOD MODE: PAIR";
+        prediction = (l1 === 'P') ? "PLAYER" : "BANKER";
+        color = (l1 === 'P') ? "var(--neon-blue)" : "var(--neon-red)";
+        reason = "🎲 BẮT CẦU CẶP 2-2";
+        confidence = 75;
+    }
+    // CASE E: CẦU NHẢY (1-2)
+    // P-B-B -> P
+    else if (l1 !== l2 && l2 === l3 && l3 !== l4) {
+        mode = "GOD MODE: JUMP";
+        prediction = (l1 === 'P') ? "BANKER" : "PLAYER";
+        color = (l1 === 'P') ? "var(--neon-red)" : "var(--neon-blue)";
+        reason = "🛡 BẮT CẦU 1-2 (GÃY NHỊP)";
+        confidence = 70;
+    }
+    // CASE F: TREND ANALYSIS (XU HƯỚNG)
+    else {
+        mode = "GOD MODE: TREND";
+        // Count last 12
+        let sub = clean.slice(-12);
+        let pCount = sub.filter(x=>x==='P').length;
+        if(pCount > 7) {
+            prediction = "PLAYER"; color = "var(--neon-blue)"; reason = "📈 XU HƯỚNG THIÊN CON"; confidence = 65;
+        } else if (pCount < 5) {
+            prediction = "BANKER"; color = "var(--neon-red)"; reason = "📈 XU HƯỚNG THIÊN CÁI"; confidence = 65;
+        } else {
+            prediction = (l1 === 'P') ? "BANKER" : "PLAYER"; 
+            color = "#ccc"; reason = "🔮 CẦU LOẠN - ĐÁNH NGƯỢC"; confidence = 50;
+        }
+    }
+
+    // UPDATE UI
+    elPred.innerText = prediction;
+    elPred.style.color = color;
+    elPred.style.textShadow = `0 0 20px ${color}`;
+    elReason.innerText = reason;
+    elMode.innerText = mode;
+    
+    // Bar Animation
+    elBar.style.width = "0%";
+    elBar.style.backgroundColor = color;
+    setTimeout(() => { elBar.style.width = confidence + "%"; }, 100);
+
+    // Save for next check
+    lastPrediction = { pick: prediction, reason: reason };
+}
+
+// --- RENDER FUNCTIONS ---
+function renderBoard() {
+    let p=0, b=0, t=0;
+    document.querySelectorAll('.cell').forEach(c => c.innerHTML = '');
+    
+    history.forEach((w, i) => {
+        if(w==='P') p++; else if(w==='B') b++; else t++;
+        let cell = document.getElementById('c'+i);
+        if(cell) {
+            let bd = document.createElement('div');
+            bd.className = `bead ${w}`;
+            bd.innerText = w;
+            cell.appendChild(bd);
+        }
+    });
+    
+    document.getElementById('sp').innerText = p;
+    document.getElementById('sb').innerText = b;
+    document.getElementById('st').innerText = t;
+    document.querySelector('.roadmap-wrap').scrollLeft = 9999;
+}
+
+function logResult(idx, pick, actual, isWin) {
+    if(elLog.innerText.includes('trống')) elLog.innerHTML = '';
+    
+    let row = document.createElement('div');
+    row.className = 'log-row';
+    let resText = isWin ? `<span class="l-win">[ĂN]</span>` : `<span class="l-lose">[GÃY]</span>`;
+    
+    row.innerHTML = `
+        <span>#${idx} AI: ${pick.substring(0,1)}</span>
+        <span>KQ: ${actual} ${resText}</span>
+    `;
+    elLog.prepend(row);
+}
+
+function showBadge(text, cls) {
+    elResBadge.innerText = text;
+    elResBadge.className = `res-badge ${cls}`;
+    elResBadge.style.display = 'block';
+    setTimeout(() => { elResBadge.style.display = 'none'; }, 2000);
+}
+
+function undo() {
+    if(history.length > 0) {
+        history.pop();
+        // Simple logic for undo: just re-render and re-analyze. 
+        // Cannot accurately revert wins/losses easily without complex state history, so we keep stats or reset them.
+        // For this version, we keep stats but remove the last history bead.
+        renderBoard();
+        godModeAnalyze();
+    }
+}
+
+function reset() {
+    if(confirm('KÍCH HOẠT LẠI HỆ THỐNG (RESET)?')) {
+        history = [];
+        wins = 0; losses = 0;
+        updateStats();
+        renderBoard();
+        godModeAnalyze();
+        elLog.innerHTML = '<div style="color:#555; text-align:center; padding-top:40px;">-- System Reset --</div>';
+    }
+}
+</script>
+</body>
+</html>
